@@ -20,6 +20,23 @@ CellSweep 是一个非托管的 CKB 细胞级资产清理与安全回收控制�
 - 碎片整合：安全的纯 CKB Cell。
 - Burn Guard：钱包签名前检查最终交易。
 
+### 产品截图
+
+![CellSweep 仪表盘](./screenshots/dashboard.png)
+*仪表盘：容量构成、Cell 类别和可回收机会。*
+
+![CellSweep Cell 浏览器](./screenshots/cells.png)
+*Cell 浏览器：精确 outpoint、类别、隔离控制和策略导入/导出。*
+
+![CellSweep 熔解与回收](./screenshots/sweep.png)
+*熔解与回收：符合条件的 Spore 和空代币 Cell，以及预检计划。*
+
+![CellSweep 整合器](./screenshots/consolidate.png)
+*安全碎片整合器：纯 CKB 输入、类型脚本排除和不变式警告。*
+
+![CellSweep Burn Guard](./screenshots/guard.png)
+*Burn Guard 测试台：故障注入场景和交易级安全检查。*
+
 ## 2. 团队简介
 
 **核心成员：** Carl — 独立开发者、项目负责人和唯一贡献者。本申请没有其他合作者。

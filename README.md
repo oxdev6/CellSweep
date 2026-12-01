@@ -2,6 +2,21 @@
 
 Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you inspect wallet cells, quarantine cells you want to keep, reclaim capacity from meltable Spore cells and empty token cells, consolidate dust, and check transactions before signing.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="CellSweep dashboard" width="49%" />
+  <img src="docs/screenshots/cells.png" alt="CellSweep Cell Explorer" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/sweep.png" alt="CellSweep Melt and Reclaim" width="49%" />
+  <img src="docs/screenshots/consolidate.png" alt="CellSweep safe dust consolidator" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/guard.png" alt="CellSweep Burn Guard test bench" width="49%" />
+  <img src="docs/screenshots/settings.png" alt="CellSweep settings" width="49%" />
+</p>
+
 ## Features
 
 - **Overview** — capacity breakdown by cell category and wallet state.

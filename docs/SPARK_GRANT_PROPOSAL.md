@@ -20,6 +20,23 @@ CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that help
 - Dust consolidation for safe pure-CKB cells.
 - Burn Guard that checks the completed transaction before the wallet signs.
 
+### Product screenshots
+
+![CellSweep dashboard](./screenshots/dashboard.png)
+*Dashboard: capacity composition, cell categories, and reclaim opportunities.*
+
+![CellSweep Cell Explorer](./screenshots/cells.png)
+*Cell Explorer: exact outpoints, categories, quarantine controls, and policy import/export.*
+
+![CellSweep Melt & Reclaim](./screenshots/sweep.png)
+*Melt & Reclaim: eligible Spores and empty token cells with a pre-flight plan.*
+
+![CellSweep Consolidator](./screenshots/consolidate.png)
+*Safe Dust Consolidator: pure-CKB inputs with type-script exclusions and invariant warnings.*
+
+![CellSweep Burn Guard](./screenshots/guard.png)
+*Burn Guard test bench: fault-injection scenarios and transaction-level safety checks.*
+
 ## 2. Team Profile
 
 **Core member:** Carl — solo developer, project lead, and sole contributor. No collaborators on this application.
