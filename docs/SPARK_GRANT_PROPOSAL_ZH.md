@@ -12,6 +12,8 @@ CellSweep 是一个非托管的 CKB 细胞级资产清理与安全回收控制�
 
 **项目类型：** 开发者工具 / 钱包安全 / CKB 协议工具。
 
+**线上产品：** https://cellsweep.vercel.app/
+
 **核心功能：**
 
 - X 光透视仪表盘：容量和 Cell 类别。
@@ -19,23 +21,6 @@ CellSweep 是一个非托管的 CKB 细胞级资产清理与安全回收控制�
 - 熔解与回收：符合条件的 Spore、空 xUDT/sUDT Cell。
 - 碎片整合：安全的纯 CKB Cell。
 - Burn Guard：钱包签名前检查最终交易。
-
-### 产品截图
-
-![CellSweep 仪表盘](./screenshots/dashboard.png)
-*仪表盘：容量构成、Cell 类别和可回收机会。*
-
-![CellSweep Cell 浏览器](./screenshots/cells.png)
-*Cell 浏览器：精确 outpoint、类别、隔离控制和策略导入/导出。*
-
-![CellSweep 熔解与回收](./screenshots/sweep.png)
-*熔解与回收：符合条件的 Spore 和空代币 Cell，以及预检计划。*
-
-![CellSweep 整合器](./screenshots/consolidate.png)
-*安全碎片整合器：纯 CKB 输入、类型脚本排除和不变式警告。*
-
-![CellSweep Burn Guard](./screenshots/guard.png)
-*Burn Guard 测试台：故障注入场景和交易级安全检查。*
 
 ## 2. 团队简介
 
@@ -98,6 +83,18 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 - **不是协议 SDK：** 它把 CCC、Spore、xUDT 原语组合成安全工作流。
 - **不是普通仪表盘：** 它操作具体 Cell，而不是总余额。
 - **Bitcoin 参考：** Bitcoin 钱包用 coin control、PSBT 审查和铭文/Runes UTXO 隔离解决了类似的用户体验问题。CellSweep 借鉴的是这种*产品思路*，并适配 CKB 更丰富的 Cell 模型；这只是参考，不是本提案的重点。
+
+### 4.4 产品预览
+
+| 仪表盘 | Cell 浏览器 |
+| --- | --- |
+| ![CellSweep 仪表盘](./screenshots/dashboard.png) | ![CellSweep Cell 浏览器](./screenshots/cells.png) |
+
+| 熔解与回收 | Burn Guard |
+| --- | --- |
+| ![CellSweep 熔解与回收](./screenshots/sweep.png) | ![CellSweep Burn Guard](./screenshots/guard.png) |
+
+**线上产品：** https://cellsweep.vercel.app/ · **更多截图：** [README](../README.md#product-preview)
 
 ## 5. 技术方案
 

@@ -2,20 +2,7 @@
 
 Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you inspect wallet cells, quarantine cells you want to keep, reclaim capacity from meltable Spore cells and empty token cells, consolidate dust, and check transactions before signing.
 
-## Screenshots
-
-<p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="CellSweep dashboard" width="49%" />
-  <img src="docs/screenshots/cells.png" alt="CellSweep Cell Explorer" width="49%" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/sweep.png" alt="CellSweep Melt and Reclaim" width="49%" />
-  <img src="docs/screenshots/consolidate.png" alt="CellSweep safe dust consolidator" width="49%" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/guard.png" alt="CellSweep Burn Guard test bench" width="49%" />
-  <img src="docs/screenshots/settings.png" alt="CellSweep settings" width="49%" />
-</p>
+**Live product:** https://cellsweep.vercel.app/
 
 ## Features
 
@@ -25,6 +12,27 @@ Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you 
 - **Consolidate** — plan defragmentation of small cells into a single output.
 - **Burn Guard** — pre-flight checks for accidental asset burns, unexpected outputs, and capacity loss.
 - **Demo and live wallet modes** — explore with mock cells or connect a CKB wallet through `@ckb-ccc`.
+
+## Product Preview
+
+<p align="center">
+  <a href="https://cellsweep.vercel.app/"><img src="docs/screenshots/dashboard.png" alt="CellSweep dashboard" width="49%" /></a>
+  <a href="https://cellsweep.vercel.app/sweep"><img src="docs/screenshots/sweep.png" alt="CellSweep Melt & Reclaim" width="49%" /></a>
+</p>
+
+<details>
+<summary>More screenshots</summary>
+
+<p align="center">
+  <img src="docs/screenshots/cells.png" alt="CellSweep Cell Explorer" width="49%" />
+  <img src="docs/screenshots/consolidate.png" alt="CellSweep safe dust consolidator" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/guard.png" alt="CellSweep Burn Guard test bench" width="49%" />
+  <img src="docs/screenshots/settings.png" alt="CellSweep settings" width="49%" />
+</p>
+
+</details>
 
 ## Tech stack
 

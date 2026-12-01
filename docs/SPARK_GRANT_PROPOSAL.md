@@ -12,6 +12,8 @@ CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that help
 
 **Project type:** Developer tool / wallet safety / CKB protocol tooling.
 
+**Live product:** https://cellsweep.vercel.app/
+
 **Core functions:**
 
 - X-ray dashboard for capacity and cell categories.
@@ -19,23 +21,6 @@ CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that help
 - Melt & Reclaim for eligible Spores and empty xUDT/sUDT cells.
 - Dust consolidation for safe pure-CKB cells.
 - Burn Guard that checks the completed transaction before the wallet signs.
-
-### Product screenshots
-
-![CellSweep dashboard](./screenshots/dashboard.png)
-*Dashboard: capacity composition, cell categories, and reclaim opportunities.*
-
-![CellSweep Cell Explorer](./screenshots/cells.png)
-*Cell Explorer: exact outpoints, categories, quarantine controls, and policy import/export.*
-
-![CellSweep Melt & Reclaim](./screenshots/sweep.png)
-*Melt & Reclaim: eligible Spores and empty token cells with a pre-flight plan.*
-
-![CellSweep Consolidator](./screenshots/consolidate.png)
-*Safe Dust Consolidator: pure-CKB inputs with type-script exclusions and invariant warnings.*
-
-![CellSweep Burn Guard](./screenshots/guard.png)
-*Burn Guard test bench: fault-injection scenarios and transaction-level safety checks.*
 
 ## 2. Team Profile
 
@@ -98,6 +83,18 @@ A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells 
 - **Not a protocol SDK:** it composes CCC, Spore, and xUDT primitives into a safety workflow.
 - **Not a generic dashboard:** it operates on exact cells, not aggregate balances.
 - **Bitcoin hint:** Bitcoin wallets solved a similar UX problem with coin control, PSBT review, and isolation of inscription- or Rune-bearing UTXOs. CellSweep adapts that *product pattern* to CKB's richer cell model; this is a reference point, not the focus of the proposal.
+
+### 4.4 Product preview
+
+| Dashboard | Cell Explorer |
+| --- | --- |
+| ![CellSweep dashboard](./screenshots/dashboard.png) | ![CellSweep Cell Explorer](./screenshots/cells.png) |
+
+| Melt & Reclaim | Burn Guard |
+| --- | --- |
+| ![CellSweep Melt & Reclaim](./screenshots/sweep.png) | ![CellSweep Burn Guard](./screenshots/guard.png) |
+
+**Live product:** https://cellsweep.vercel.app/ · **More screenshots:** [README](../README.md#product-preview)
 
 ## 5. Technical Approach
 
