@@ -90,11 +90,11 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 
 | 仪表盘 | Cell 浏览器 |
 | --- | --- |
-| ![CellSweep 仪表盘](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/dashboard.jpg) | ![CellSweep Cell 浏览器](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/cells.jpg) |
+| ![CellSweep 仪表盘](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/dashboard.jpg?v=20261202) | ![CellSweep Cell 浏览器](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/cells.jpg?v=20261202) |
 
 | 熔解与回收 | Burn Guard |
 | --- | --- |
-| ![CellSweep 熔解与回收](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/sweep.jpg) | ![CellSweep Burn Guard](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/guard.jpg) |
+| ![CellSweep 熔解与回收](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/sweep.jpg?v=20261202) | ![CellSweep Burn Guard](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/guard.jpg?v=20261202) |
 
 **线上产品：** https://cellsweep.vercel.app/ · **更多截图：** [README](https://github.com/oxdev6/CellSweep#product-preview)
 

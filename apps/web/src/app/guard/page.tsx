@@ -128,11 +128,17 @@ export default function GuardPage() {
     logActivity({
       type: "guard",
       title: guardResult.safe ? "Guard passed a transaction" : "Guard stopped a transaction",
-      detail: `${SCENARIOS.find((item) => item.id === scenario)?.label} · ${guardResult.violations.length} findings`,
+      detail: `${SCENARIOS.find((item) => item.id === scenario)?.label} · ${guardResult.violations.length} ${
+        guardResult.violations.length === 1 ? "finding" : "findings"
+      }`,
     });
     toast[guardResult.safe ? "success" : "error"](
       guardResult.safe ? "Transaction is safe" : "Transaction blocked",
-      { description: `${guardResult.violations.length} guard findings` },
+      {
+        description: `${guardResult.violations.length} guard ${
+          guardResult.violations.length === 1 ? "finding" : "findings"
+        }`,
+      },
     );
   }
 

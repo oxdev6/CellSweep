@@ -1,4 +1,5 @@
 import { classifyCells } from "./classifier";
+import { SHANNONS_PER_CKB } from "./constants";
 import type { AssetInfo, CellInfo, HexString, Network, RawCell, Script } from "./types";
 
 const SPORE_MAINNET = "0x4a4dce1df3dffff7f8b2cd7dff7303df3b6150c9788cb75dcf6747247132b9f5";
@@ -63,6 +64,10 @@ function udtData(amount: bigint): HexString {
   return `0x${hex}` as HexString;
 }
 
+function ckb(value: number | bigint): string {
+  return (BigInt(value) * SHANNONS_PER_CKB).toString();
+}
+
 export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
   const random = seeded(20261117);
   const address = network === "mainnet" ? DEMO_ADDRESS_MAINNET : DEMO_ADDRESS_TESTNET;
@@ -92,7 +97,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
   };
 
   for (const capacity of [412, 288, 176, 94, 61, 233, 147, 82, 61, 318, 129, 74]) {
-    push({ capacity: capacity.toString(), type: null });
+    push({ capacity: ckb(capacity), type: null });
   }
 
   const dobs = [
@@ -105,7 +110,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
   ];
   dobs.forEach((dob, index) => {
     const point = push({
-      capacity: (dob.spam ? 161 + Math.floor(random() * 20) : 221 + Math.floor(random() * 80)).toString(),
+      capacity: ckb(dob.spam ? 161 + Math.floor(random() * 20) : 221 + Math.floor(random() * 80)),
       type: typeScript(SPORE_MAINNET, "data1", `0x${(index + 1).toString(16).padStart(64, "0")}`),
       outputData: `0x${utf8ToHex(`image/png;charset=utf-8${dob.name}`)}`,
       address,
@@ -118,7 +123,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
   });
 
   push({
-    capacity: "1000",
+    capacity: ckb(1000),
     type: typeScript(CLUSTER_MAINNET, "data1", `0x${"3".repeat(64)}`),
     outputData: `0x${utf8ToHex("Cluster: Mirana Pass")}`,
     address,
@@ -126,7 +131,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
 
   for (let index = 0; index < 5; index += 1) {
     push({
-      capacity: (142 + Math.floor(random() * 12)).toString(),
+      capacity: ckb(142 + Math.floor(random() * 12)),
       type: typeScript(XUDT_MAINNET, "data1", `0x${(10 + index).toString(16).padStart(64, "0")}`),
       outputData: udtData(0n),
       address,
@@ -135,7 +140,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
 
   for (const [index, amount] of [12500n, 842n].entries()) {
     const point = push({
-      capacity: (286 + index * 40).toString(),
+      capacity: ckb(286 + index * 40),
       type: typeScript(XUDT_MAINNET, "data1", `0x${(30 + index).toString(16).padStart(64, "0")}`),
       outputData: udtData(amount),
       address,
@@ -149,7 +154,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
 
   for (let index = 0; index < 2; index += 1) {
     push({
-      capacity: (1000 + index * 500).toString(),
+      capacity: ckb(1000 + index * 500),
       type: typeScript(DAO, "type", `0x${"a".repeat(64)}`),
       outputData: (`0x${(index === 0 ? "0" : "1").repeat(16)}`) as HexString,
       address,
@@ -157,7 +162,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
   }
 
   push({
-    capacity: "312",
+    capacity: ckb(312),
     lock: { codeHash: RGBPP as HexString, hashType: "type", args: `0x${"b".repeat(64)}` },
     type: typeScript(XUDT_MAINNET, "data1", `0x${"c".repeat(64)}`),
     outputData: udtData(1500n),
@@ -165,7 +170,7 @@ export function createDemoCells(network: Network = "mainnet"): CellInfo[] {
   });
 
   push({
-    capacity: "205",
+    capacity: ckb(205),
     type: typeScript(UNKNOWN_TYPE, "type", `0x${"d".repeat(64)}`),
     outputData: "0x1234",
     address,

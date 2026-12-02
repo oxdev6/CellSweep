@@ -287,7 +287,7 @@ function QuickActions({
     {
       href: "/consolidate",
       icon: Layers,
-      title: `Consolidate ${liquidCount} dust cells`,
+      title: `Consolidate ${liquidCount} pure-CKB cells`,
       description: "Merge pure CKB cells with strict type-script exclusion.",
     },
     {

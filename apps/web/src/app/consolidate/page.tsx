@@ -88,8 +88,8 @@ export default function ConsolidatePage() {
   return (
     <div className="space-y-6 animate-fade-up">
       <PageHeader
-        eyebrow="Dust Management"
-        title="Safe Dust Consolidator"
+        eyebrow="Pure-CKB Management"
+        title="Pure-CKB Consolidator"
         description="Merge fragmented pure-CKB cells into clean outputs. Type-script and non-standard lock cells are excluded by an invariant."
         actions={
           <>
@@ -134,7 +134,7 @@ export default function ConsolidatePage() {
         <Card className="p-5">
           <EmptyState
             icon={Layers}
-            title="No dust to consolidate"
+            title="No pure-CKB cells to consolidate"
             description="There are no unfrozen pure-CKB cells in this cell set. Asset-bearing cells are never eligible."
           />
         </Card>
@@ -213,7 +213,9 @@ export default function ConsolidatePage() {
                 </div>
                 <div className="flex justify-between border-t border-border pt-3">
                   <span className="font-medium">Result</span>
-                  <span className="number-tabular font-semibold text-brand">{plan.outputCount} clean cells</span>
+                  <span className="number-tabular font-semibold text-brand">
+                    {plan.outputCount} clean {plan.outputCount === 1 ? "cell" : "cells"}
+                  </span>
                 </div>
                 <Button
                   className="mt-2 w-full"

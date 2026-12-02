@@ -39,7 +39,7 @@ const NAV = [
   { href: "/dashboard", label: "Overview", icon: ScanEye, description: "X-Ray capacity dashboard" },
   { href: "/cells", label: "Cell Explorer", icon: Boxes, description: "Inspect and quarantine cells" },
   { href: "/sweep", label: "Melt & Reclaim", icon: Flame, description: "Recover trapped capacity" },
-  { href: "/consolidate", label: "Consolidate", icon: Layers, description: "Defragment dust cells" },
+  { href: "/consolidate", label: "Consolidate", icon: Layers, description: "Defragment pure-CKB cells" },
   { href: "/guard", label: "Burn Guard", icon: ShieldCheck, description: "Pre-flight transaction safety" },
 ];
 
