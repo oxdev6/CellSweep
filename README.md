@@ -1,6 +1,6 @@
 # CellSweep
 
-Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you inspect wallet cells, quarantine cells you want to keep, reclaim capacity from meltable Spore cells and empty token cells, consolidate dust, and check transactions before signing.
+Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you inspect wallet cells, quarantine cells you want to keep, reclaim capacity from meltable Spore cells and empty token cells, consolidate pure-CKB cells, and check transactions before signing.
 
 **Live product:** https://cellsweep.vercel.app/
 
@@ -9,7 +9,7 @@ Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you 
 - **Overview** — capacity breakdown by cell category and wallet state.
 - **Cell Explorer** — inspect, filter, and freeze cells with a local quarantine policy.
 - **Melt & Reclaim** — build batched reclaim plans for Spore melts and empty xUDT/sUDT cells, with fee estimates and warnings.
-- **Consolidate** — plan defragmentation of small cells into a single output.
+- **Consolidate** — plan pure-CKB defragmentation into a single output; this reduces cell count, not total capacity.
 - **Burn Guard** — pre-flight checks for accidental asset burns, unexpected outputs, and capacity loss.
 - **Demo and live wallet modes** — explore with mock cells or connect a CKB wallet through `@ckb-ccc`.
 
@@ -25,7 +25,7 @@ Non-custodial cell hygiene and coin control for Nervos CKB. CellSweep helps you 
 
 <p align="center">
   <img src="docs/screenshots/cells.png" alt="CellSweep Cell Explorer" width="49%" />
-  <img src="docs/screenshots/consolidate.png" alt="CellSweep safe dust consolidator" width="49%" />
+  <img src="docs/screenshots/consolidate.png" alt="CellSweep pure-CKB consolidator" width="49%" />
 </p>
 <p align="center">
   <img src="docs/screenshots/guard.png" alt="CellSweep Burn Guard test bench" width="49%" />

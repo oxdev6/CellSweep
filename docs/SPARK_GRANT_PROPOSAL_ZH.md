@@ -19,7 +19,7 @@ CellSweep 是一个非托管的 CKB 细胞级资产清理与安全回收控制�
 - X 光透视仪表盘：容量和 Cell 类别。
 - Cell 浏览器：隔离、策略导入/导出。
 - 熔解与回收：符合条件的 Spore、空 xUDT/sUDT Cell。
-- 碎片整合：安全的纯 CKB Cell。
+- 纯 CKB 整合：安全的纯 CKB Cell（次要操作；减少 Cell 数量，不增加容量）。
 - Burn Guard：钱包签名前检查最终交易。
 
 ## 2. 团队简介
@@ -44,7 +44,7 @@ CellSweep 是一个非托管的 CKB 细胞级资产清理与安全回收控制�
 
 - 空投留下的几十个垃圾 Spore；
 - 仍然占用容量的空 xUDT/sUDT Cell；
-- 很多笔小额交易留下的碎片化纯 CKB Cell；
+- 很多笔小额交易留下的分散纯 CKB Cell；
 - 一笔 Nervos DAO 存款；
 - 一个与 Bitcoin 绑定的 RGB++ Cell；
 - 混在其中的一个有价值的 Spore 或代币 Cell。
@@ -57,7 +57,7 @@ CKB 的 Cell 模型让资产成为一等公民，但也让钱包卫生变成安�
 
 ### 3.3 现有工具为什么不够
 
-CCC 提供交易和签名原语，Spore SDK 提供 Spore 操作，xUDT 工具提供代币操作，钱包显示余额。它们都没有提供一个组合级的安全控制台来回答：*我应该动哪些 Cell、动了会发生什么、哪些绝对不能动？*
+CCC 提供交易和签名原语，Spore SDK 提供 Spore 操作，xUDT 工具提供代币操作，钱包显示余额。它们都没有提供一个组合级的安全控制台来回答：*我应该动哪些 Cell、动了会发生什么、哪些绝对不能动？* 自我转账可以合并纯 CKB Cell，但无法告诉用户哪些 Cell 是 Spore、空代币、DAO 存款、RGB++ 资产或未知脚本。CellSweep 的职责是区分这些 Cell，并保护最终交易。
 
 ## 4. 解决方案
 
@@ -75,7 +75,7 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 
 ### 4.2 用户视角
 
-用户可以打开 CellSweep，看到 40 个可熔解的 Spore、30 个可安全关闭的空 xUDT Cell、100 个可整合的 CKB 碎片。用户可以隔离那个有价值的 Spore，阅读人类可读的交易清单，只签署安全操作。如果交易会销毁 immortal Spore、消耗 DAO Cell、减少 UDT 金额或使用错误网络的 Cell Dep，Burn Guard 会在钱包看到交易之前阻止它。
+用户可以打开 CellSweep，看到 40 个可熔解的 Spore、30 个可安全关闭的空 xUDT Cell、100 个可整合的纯 CKB Cell（减少 Cell 数量）。用户可以隔离那个有价值的 Spore，阅读人类可读的交易清单，只签署安全操作。如果交易会销毁 immortal Spore、消耗 DAO Cell、减少 UDT 金额或使用错误网络的 Cell Dep，Burn Guard 会在钱包看到交易之前阻止它。
 
 ### 4.3 差异化
 
@@ -83,6 +83,8 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 - **不是协议 SDK：** 它把 CCC、Spore、xUDT 原语组合成安全工作流。
 - **不是普通仪表盘：** 它操作具体 Cell，而不是总余额。
 - **Bitcoin 参考：** Bitcoin 钱包用 coin control、PSBT 审查和铭文/Runes UTXO 隔离解决了类似的用户体验问题。CellSweep 借鉴的是这种*产品思路*，并适配 CKB 更丰富的 Cell 模型；这只是参考，不是本提案的重点。
+
+**定位。** CellSweep 不是赞助式整合服务，也不是单纯的自我转账工具。CKB 已经支持通过自我转账合并纯 CKB Cell，手续费很低，最小 Cell 为 61/62 CKB；纯 CKB 整合减少的是 Cell 数量，不是总容量。CellSweep 的核心是分类和安全：识别 Spore、xUDT/sUDT、DAO、RGB++ 和未知 Cell，只规划符合条件的操作，并检查最终交易。真正的容量回收来自销毁垃圾 Spore 和空代币 Cell。它没有赞助池、没有补贴，也没有后端托管。
 
 ### 4.4 产品预览
 
@@ -104,7 +106,7 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 - CCC `@ckb-ccc/core`：Cell、交易、签名器、钱包连接。
 - JoyID、UTXO Global、EIP-6963 MetaMask 路径、watch-only。
 - Vitest 单元测试；OffCKB/devnet 交易 dry-run。
-- 没有后端托管，也没有服务端签名。
+- 没有新 CKB 脚本、没有赞助池、没有后端托管，也没有服务端签名。
 
 ### 5.2 架构
 
@@ -137,7 +139,7 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 
 ## 6. 执行计划 / To-Do List
 
-计划为 8 周，测试网优先，最后做一个低价值纯 CKB 主网 canary。
+计划为 8 周，测试网优先，最后做一个低价值纯 CKB 主网 canary。Canary 用于验证签名和广播路径，不是容量回收声明；容量回收由测试网 Spore 熔解和代币关闭证明。
 
 | 周 | 工作 | 里程碑 |
 | --- | --- | --- |
@@ -186,7 +188,7 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 | 文档 | CI、许可证、文档、演示视频、完成/资金报告 | 5 | $100 |
 | **合计** |  | **50** | **$1,000** |
 
-这是一个聚焦的原型预算：覆盖协议正确的测试网回收内核，以及一笔小的纯 CKB 主网 canary；不包含完整主网 GA。带资产的主网 canary、完整钱包矩阵和第三方审计属于后续工作。
+这是一个聚焦的原型预算：覆盖协议正确的测试网回收内核，以及一笔用于验证签名/广播路径的小额纯 CKB 主网 canary；不包含完整主网 GA。带资产的主网 canary、完整钱包矩阵和第三方审计属于后续工作。
 
 ### 7.3 付款方式
 
@@ -204,7 +206,7 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 | Burn Guard v2 | 拦截 immortal Spore、cluster、DAO、RGB++、错误网络 dep、减少 UDT 金额、冻结输入和不安全输出。 | 运行 guard 测试；阅读对抗性报告。 |
 | 测试网 demo | 公开 URL；用户可以连接钱包、查看 Cell、隔离、规划并阅读清单。 | 打开 demo，按 3 分钟 walkthrough 操作，检查测试网交易哈希。 |
 | 用户测试 | 3–5 次测试；任务结果和反馈公开。 | 阅读用户测试报告和链接的 demo。 |
-| 主网 canary | 一笔低价值纯 CKB 整合在主网确认。 | 在 CKB explorer 查看交易哈希。 |
+| 主网 canary | 一笔低价值纯 CKB 整合在主网确认，用于验证签名/广播路径。 | 在 CKB explorer 查看交易哈希。 |
 | 演示视频 | 3–5 分钟，展示发现、隔离、回收、guard 和测试网证据。 | 观看链接视频。 |
 | 完成报告 | 原计划 vs 实际、关键决策、资金使用、剩余工作。 | 阅读公开 Talk 帖子。 |
 
@@ -221,7 +223,7 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 | Burn Guard | 规划阶段检查；只看数据长度。 | 最终交易检查；金额/内容守恒。 |
 | 测试 | 24 个单元测试。 | 协议测试、devnet dry-run、测试网证据、对抗性 guard 测试。 |
 | 用户验证 | 无。 | 3–5 次测试网用户测试和公开报告。 |
-| 主网 | 未证明。 | 一笔低价值纯 CKB 整合 canary。 |
+| 主网 | 未证明。 | 一笔低价值纯 CKB 整合 canary，用于验证端到端路径。 |
 
 **本资助不包含：** 带资产的主网 canary、完整钱包矩阵（WalletConnect/硬件/移动端）、DAO/RGB++ 执行、完整第三方审计、主网 GA。
 
@@ -233,4 +235,5 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 - **CCC：** CellSweep 组合 CCC 原语，而不是发明平行的交易栈。
 - **状态卫生：** 从垃圾和空 Cell 中回收容量，减少状态膨胀，让 CKB 回到生产性使用。
 - **开放原语：** 注册表、分类器、交易构造器和 Burn Guard 可以被钱包和 dApp 复用。
+- **Web5 / 用户自主权：** 设计上非托管；隔离策略保存在本地；用户在签名前审查人类可读清单。不托管身份或数据。开放注册表和 guard 可被 DID/Web5 钱包复用。
 - **CKB 专用：** CellSweep 不是新链或代币。它的价值直接依赖 CKB 的 Cell 模型、Spore 和 xUDT/sUDT。

@@ -19,7 +19,7 @@ CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that help
 - X-ray dashboard for capacity and cell categories.
 - Cell-level explorer with quarantine and policy import/export.
 - Melt & Reclaim for eligible Spores and empty xUDT/sUDT cells.
-- Dust consolidation for safe pure-CKB cells.
+- Pure-CKB consolidation for safe cells (secondary; reduces cell count, not capacity).
 - Burn Guard that checks the completed transaction before the wallet signs.
 
 ## 2. Team Profile
@@ -44,7 +44,7 @@ A CKB user opens their wallet and sees a total balance, but not the structure be
 
 - dozens of spam Spores from airdrops;
 - empty xUDT/sUDT cells that still occupy capacity;
-- fragmented pure-CKB cells from many small transactions;
+- many small pure-CKB cells from regular transactions;
 - a Nervos DAO deposit;
 - an RGB++ cell bound to Bitcoin;
 - one valuable Spore or token cell mixed in with the rest.
@@ -57,7 +57,7 @@ CKB's cell model makes assets first-class, but it also makes wallet hygiene a sa
 
 ### 3.3 Why existing tools are not enough
 
-CCC provides transaction and signer primitives. Spore SDK provides Spore operations. xUDT tooling provides token operations. Wallets show balances. None of them provides a portfolio-level safety console that answers: *which cells should I touch, what will happen if I do, and what must never be touched?*
+CCC provides transaction and signer primitives. Spore SDK provides Spore operations. xUDT tooling provides token operations. Wallets show balances. None of them provides a portfolio-level safety console that answers: *which cells should I touch, what will happen if I do, and what must never be touched?* A self-send can consolidate pure-CKB cells, but it cannot tell the user which cells are Spores, empty tokens, DAO deposits, RGB++ assets, or unknown scripts. CellSweep's job is to make that distinction and guard the result.
 
 ## 4. Solution
 
@@ -75,7 +75,7 @@ CellSweep sits above CCC and protocol SDKs and provides a non-custodial safety l
 
 ### 4.2 User perspective
 
-A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells are safe to close, and 100 CKB fragments can be consolidated. They can quarantine the one valuable Spore, review a human-readable manifest, and sign only the safe actions. If a transaction would burn an immortal Spore, consume a DAO cell, reduce a UDT amount, or use a wrong-network cell dep, Burn Guard stops it before the wallet sees it.
+A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells are safe to close, and 100 pure-CKB cells can be consolidated to reduce cell count. They can quarantine the one valuable Spore, review a human-readable manifest, and sign only the safe actions. If a transaction would burn an immortal Spore, consume a DAO cell, reduce a UDT amount, or use a wrong-network cell dep, Burn Guard stops it before the wallet sees it.
 
 ### 4.3 Differentiation
 
@@ -83,6 +83,8 @@ A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells 
 - **Not a protocol SDK:** it composes CCC, Spore, and xUDT primitives into a safety workflow.
 - **Not a generic dashboard:** it operates on exact cells, not aggregate balances.
 - **Bitcoin hint:** Bitcoin wallets solved a similar UX problem with coin control, PSBT review, and isolation of inscription- or Rune-bearing UTXOs. CellSweep adapts that *product pattern* to CKB's richer cell model; this is a reference point, not the focus of the proposal.
+
+**Positioning.** CellSweep is not a sponsored consolidation service or a self-send wrapper. CKB already supports pure-CKB consolidation by sending to yourself, and fees are tiny; the minimum cell is 61/62 CKB. Pure-CKB consolidation reduces cell count, not total capacity. CellSweep's value is classification and safety: it identifies Spore, xUDT/sUDT, DAO, RGB++, and unknown cells, plans only eligible actions, and guards the completed transaction. The real capacity recovery comes from destroying spam Spores and empty token cells. There is no sponsor pool, no subsidy, and no backend custody.
 
 ### 4.4 Product preview
 
@@ -104,7 +106,7 @@ A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells 
 - CCC `@ckb-ccc/core` for cells, transactions, signers, and wallet connections.
 - JoyID, UTXO Global, EIP-6963 MetaMask path, and watch-only mode.
 - Vitest for unit tests; OffCKB/devnet for transaction dry-runs.
-- No backend custody and no server-side signing.
+- No new CKB script, no sponsor pool, no backend custody, and no server-side signing.
 
 ### 5.2 Architecture
 
@@ -137,7 +139,7 @@ Browser UI
 
 ## 6. Execution Plan / To-Do List
 
-The plan is 8 weeks, testnet-first, with a small pure-CKB mainnet canary at the end.
+The plan is 8 weeks, testnet-first, with a small pure-CKB mainnet canary at the end. The canary proves the signing and broadcast path; it is not a capacity-recovery claim. Capacity recovery is demonstrated by the testnet Spore melt and token close.
 
 | Week | Work | Milestone |
 | --- | --- | --- |
@@ -186,7 +188,7 @@ The budget is denominated in USD for review; all payments are requested in CKB. 
 | Documentation | CI, license, docs, demo video, completion/funding report | 5 | $100 |
 | **Total** |  | **50** | **$1,000** |
 
-This is a focused prototype budget: it covers the protocol-correct testnet reclaim core and a small pure-CKB mainnet canary, not full mainnet GA. Asset-bearing mainnet canaries, a full wallet matrix, and a third-party audit are follow-on work.
+This is a focused prototype budget: it covers the protocol-correct testnet reclaim core and a small pure-CKB mainnet canary that proves the signing/broadcast path, not full mainnet GA. Asset-bearing mainnet canaries, a full wallet matrix, and a third-party audit are follow-on work.
 
 ### 7.3 Payment
 
@@ -204,7 +206,7 @@ This is a focused prototype budget: it covers the protocol-correct testnet recla
 | Burn Guard v2 | Blocks immortal Spore, cluster, DAO, RGB++, wrong-network dep, reduced UDT amount, frozen input, and unsafe output. | Run the guard test suite; read the adversarial report. |
 | Testnet demo | Public URL; user can connect a wallet, inspect cells, quarantine, plan, and review a manifest. | Open the demo, follow the 3-minute walkthrough, check the testnet transaction hashes. |
 | User testing | 3–5 sessions; task results and feedback published. | Read the user-testing report and the linked demo. |
-| Mainnet canary | One low-value pure-CKB consolidation confirmed on mainnet. | Check the transaction hash on a CKB explorer. |
+| Mainnet canary | One low-value pure-CKB consolidation confirmed on mainnet to prove the signing/broadcast path. | Check the transaction hash on a CKB explorer. |
 | Demo video | 3–5 minutes showing discovery, quarantine, reclaim, guard, and testnet evidence. | Watch the linked video. |
 | Completion report | Original plan vs actual, key decisions, funding usage, remaining work. | Read the public Talk post. |
 
@@ -221,7 +223,7 @@ This is a focused prototype budget: it covers the protocol-correct testnet recla
 | Burn Guard | Pre-plan checks; data length only. | Completed-transaction guard; amount/content conservation. |
 | Testing | 24 unit tests. | Protocol tests, devnet dry-runs, testnet evidence, adversarial guard tests. |
 | User validation | None. | 3–5 testnet sessions and a published report. |
-| Mainnet | Not proven. | One low-value pure-CKB consolidation canary. |
+| Mainnet | Not proven. | One low-value pure-CKB consolidation canary to prove the end-to-end path. |
 
 **Not funded here:** asset-bearing mainnet canaries, full wallet matrix (WalletConnect/hardware/mobile), DAO/RGB++ execution, full third-party audit, and mainnet GA.
 
@@ -233,4 +235,5 @@ This is a focused prototype budget: it covers the protocol-correct testnet recla
 - **CCC:** CellSweep composes CCC primitives rather than inventing a parallel transaction stack.
 - **State hygiene:** recovering capacity from spam and empty cells reduces state bloat and returns CKB to productive use.
 - **Open primitives:** the registry, classifiers, transaction builders, and Burn Guard can be reused by wallets and dApps.
+- **Web5 / user ownership:** non-custodial by design; quarantine policy stays local; the user reviews a human-readable manifest before signing. No identity or data custody. The open registry and guard can be reused by DID/Web5 wallets.
 - **CKB-specific:** CellSweep is not a new chain or token. Its value depends directly on CKB's cell model, Spore, and xUDT/sUDT.
