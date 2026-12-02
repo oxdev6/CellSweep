@@ -88,11 +88,11 @@ A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells 
 
 | Dashboard | Cell Explorer |
 | --- | --- |
-| ![CellSweep dashboard](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/dashboard.jpg) | ![CellSweep Cell Explorer](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/cells.jpg) |
+| ![CellSweep dashboard](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/dashboard.jpg) | ![CellSweep Cell Explorer](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/cells.jpg) |
 
 | Melt & Reclaim | Burn Guard |
 | --- | --- |
-| ![CellSweep Melt & Reclaim](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/sweep.jpg) | ![CellSweep Burn Guard](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/guard.jpg) |
+| ![CellSweep Melt & Reclaim](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/sweep.jpg) | ![CellSweep Burn Guard](https://raw.githubusercontent.com/oxdev6/CellSweep/refs/heads/master/docs/screenshots/forum/guard.jpg) |
 
 **Live product:** https://cellsweep.vercel.app/ · **More screenshots:** [README](https://github.com/oxdev6/CellSweep#product-preview)
 
