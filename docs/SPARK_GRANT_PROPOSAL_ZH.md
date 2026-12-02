@@ -88,13 +88,13 @@ CellSweep 位于 CCC 和协议 SDK 之上，提供非托管的安全层：
 
 | 仪表盘 | Cell 浏览器 |
 | --- | --- |
-| ![CellSweep 仪表盘](./screenshots/dashboard.png) | ![CellSweep Cell 浏览器](./screenshots/cells.png) |
+| ![CellSweep 仪表盘](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/dashboard.jpg) | ![CellSweep Cell 浏览器](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/cells.jpg) |
 
 | 熔解与回收 | Burn Guard |
 | --- | --- |
-| ![CellSweep 熔解与回收](./screenshots/sweep.png) | ![CellSweep Burn Guard](./screenshots/guard.png) |
+| ![CellSweep 熔解与回收](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/sweep.jpg) | ![CellSweep Burn Guard](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/guard.jpg) |
 
-**线上产品：** https://cellsweep.vercel.app/ · **更多截图：** [README](../README.md#product-preview)
+**线上产品：** https://cellsweep.vercel.app/ · **更多截图：** [README](https://github.com/oxdev6/CellSweep#product-preview)
 
 ## 5. 技术方案
 

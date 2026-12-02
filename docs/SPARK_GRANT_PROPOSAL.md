@@ -88,13 +88,13 @@ A user can open CellSweep, see that 40 Spores are meltable, 30 empty xUDT cells 
 
 | Dashboard | Cell Explorer |
 | --- | --- |
-| ![CellSweep dashboard](./screenshots/dashboard.png) | ![CellSweep Cell Explorer](./screenshots/cells.png) |
+| ![CellSweep dashboard](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/dashboard.jpg) | ![CellSweep Cell Explorer](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/cells.jpg) |
 
 | Melt & Reclaim | Burn Guard |
 | --- | --- |
-| ![CellSweep Melt & Reclaim](./screenshots/sweep.png) | ![CellSweep Burn Guard](./screenshots/guard.png) |
+| ![CellSweep Melt & Reclaim](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/sweep.jpg) | ![CellSweep Burn Guard](https://raw.githubusercontent.com/oxdev6/CellSweep/master/docs/screenshots/forum/guard.jpg) |
 
-**Live product:** https://cellsweep.vercel.app/ · **More screenshots:** [README](../README.md#product-preview)
+**Live product:** https://cellsweep.vercel.app/ · **More screenshots:** [README](https://github.com/oxdev6/CellSweep#product-preview)
 
 ## 5. Technical Approach
 
